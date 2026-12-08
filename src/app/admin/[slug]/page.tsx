@@ -9,7 +9,7 @@ interface Barberia {
   id: string;
   nombre: string;
   slug: string;
-  sellos_meta: number;
+  meta_sellos: number;
   premio_texto: string;
 }
 
@@ -115,7 +115,7 @@ export default function AdminBarberiaPage() {
       .single();
 
     if (errorCliente || !clienteCreado) {
-      setMensaje('Error al registrar cliente. Verifica que el teléfono no esté duplicado.');
+      setMensaje('Error al registrar cliente. Verifica que el teléfono no esté duplicado o desactiva RLS.');
       return;
     }
 
@@ -185,8 +185,9 @@ export default function AdminBarberiaPage() {
     );
   }
 
+  const meta = barberia.meta_sellos || 8;
   const listoParaCanje =
-    tarjetaActiva !== null && tarjetaActiva.sellos_actuales >= barberia.sellos_meta;
+    tarjetaActiva !== null && tarjetaActiva.sellos_actuales >= meta;
 
   return (
     <main className="min-h-screen bg-zinc-950 text-white p-4 md:p-8">
@@ -234,12 +235,12 @@ export default function AdminBarberiaPage() {
                 <p className="text-sm text-zinc-400">{tarjetaActiva.clientes.telefono}</p>
               </div>
               <span className="bg-zinc-800 text-amber-400 text-xs font-semibold px-3 py-1 rounded-full">
-                {tarjetaActiva.sellos_actuales} / {barberia.sellos_meta} sellos
+                {tarjetaActiva.sellos_actuales} / {meta} sellos
               </span>
             </div>
 
-            <div className="grid grid-cols-5 gap-2">
-              {Array.from({ length: barberia.sellos_meta }).map((_, i) => {
+            <div className="grid grid-cols-4 gap-2">
+              {Array.from({ length: meta }).map((_, i) => {
                 const activo = i < tarjetaActiva.sellos_actuales;
                 return (
                   <div
