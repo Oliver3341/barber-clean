@@ -85,7 +85,6 @@ export default function AdminBarberiaPage() {
       });
       setMostrarRegistro(false);
     } else {
-      // Crear tarjeta si el cliente existe pero no tenía tarjeta en esta barbería
       const { data: nuevaTarjeta } = await supabase
         .from('tarjetas')
         .insert({
@@ -204,7 +203,6 @@ export default function AdminBarberiaPage() {
           </div>
         </header>
 
-        {/* Buscador por teléfono */}
         <form onSubmit={buscarCliente} className="flex gap-2">
           <input
             type="tel"
@@ -228,7 +226,6 @@ export default function AdminBarberiaPage() {
           </div>
         )}
 
-        {/* Tarjeta del cliente encontrado */}
         {tarjetaActiva && (
           <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 space-y-5">
             <div className="flex justify-between items-start">
@@ -241,7 +238,6 @@ export default function AdminBarberiaPage() {
               </span>
             </div>
 
-            {/* Cuadrícula visual de sellos */}
             <div className="grid grid-cols-5 gap-2">
               {Array.from({ length: barberia.sellos_meta }).map((_, i) => {
                 const activo = i < tarjetaActiva.sellos_actuales;
@@ -260,7 +256,6 @@ export default function AdminBarberiaPage() {
               })}
             </div>
 
-            {/* Botones de acción */}
             <div className="flex flex-col gap-3 pt-2">
               <button
                 type="button"
@@ -296,7 +291,6 @@ export default function AdminBarberiaPage() {
           </div>
         )}
 
-        {/* Formulario rápido de registro */}
         {mostrarRegistro && (
           <form
             onSubmit={registrarCliente}
